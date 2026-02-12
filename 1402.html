@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Điều Bí Mật 💌</title>
+
+<style>
+.loveText{
+  position:absolute;
+  font-size:28px;
+  font-weight:bold;
+  color:white;
+  text-shadow:0 0 15px #ff4d6d;
+  animation:lovePop 2s ease forwards;
+  pointer-events:none;
+}
+
+@keyframes lovePop{
+  0%{
+    transform:scale(0.5) translateY(0);
+    opacity:0;
+  }
+  30%{
+    transform:scale(1.2) translateY(-20px);
+    opacity:1;
+  }
+  100%{
+    transform:scale(1) translateY(-80px);
+    opacity:0;
+  }
+}
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+}
+
+/* Tim bay */
+.heart{
+  position:absolute;
+  color:white;
+  animation: float 6s linear infinite;
+  font-size:20px;
+  opacity:0.8;
+}
+
+@keyframes float{
+  0%{ transform:translateY(100vh) scale(1); opacity:1;}
+  100%{ transform:translateY(-10vh) scale(1.5); opacity:0;}
+}
+
+.container{
+  background:white;
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+  animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.8);}
+  to{opacity:1; transform:scale(1);}
+}
+
+h2{
+  margin-bottom:20px;
+  color:#ff4d6d;
+}
+
+.inputs{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.inputs input{
+  width:50px;
+  height:60px;
+  text-align:center;
+  font-size:24px;
+  border-radius:10px;
+  border:2px solid #ffb3c1;
+}
+
+button{
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#e63956;
+}
+
+.message{
+  margin-top:15px;
+  color:red;
+}
+
+/* Rung khi sai */
+.shake{
+  animation: shake 0.4s;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-5px);}
+  50%{transform:translateX(5px);}
+  75%{transform:translateX(-5px);}
+  100%{transform:translateX(0);}
+}
+
+/* Chuyển cảnh */
+.fade-out{
+  animation: fadeOut 1s forwards;
+}
+
+@keyframes fadeOut{
+  to{opacity:0; transform:scale(1.2);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+  <h2>Nhập mật khẩu để mở trái tim này ❤️</h2>
+
+  <div class="inputs">
+    <input maxlength="1" type="password">
+    <input maxlength="1" type="password">
+    <input maxlength="1" type="password">
+    <input maxlength="1" type="password">
+  </div>
+
+  <button onclick="check()">Mở Điều Đặc Biệt</button>
+  <div class="message" id="msg"></div>
+</div>
+
+<script>
+const correctPassword = "0207";
+let wrongCount = 0;
+function showLoveText(){
+  const texts = [
+    "Anh yêu em 💖",
+    "Anh yêu em Puuuuu 😘",
+    "Yêu lắm lunnnnn ❤️"
+  ];
+
+  const love = document.createElement("div");
+  love.classList.add("loveText");
+  love.innerText = texts[Math.floor(Math.random()*texts.length)];
+
+  love.style.left = Math.random()*60 + 20 + "vw";
+  love.style.top = Math.random()*40 + 30 + "vh";
+
+  document.body.appendChild(love);
+
+  setTimeout(()=>{
+    love.remove();
+  },2000);
+}
+ function check(){
+
+  const inputs = document.querySelectorAll(".inputs input");
+  let entered = "";
+  inputs.forEach(input => entered += input.value);
+
+  if(entered === correctPassword){
+
+    document.getElementById("box").classList.add("fade-out");
+    setTimeout(()=>{
+      window.location.href = "https://drive.google.com/file/d/1OCoNPkOabDe5zJFrdDWc4gFmLKFGIqAy/view?usp=drivesdk";
+    },1000);
+
+  } else {
+
+    wrongCount++;          // 👈 tăng khi sai
+    showLoveText();        // 👈 chỉ hiện khi sai
+
+    document.getElementById("msg").innerText = "Sai rồi đó 😝 thử lại đi!";
+    document.getElementById("box").classList.add("shake");
+
+    inputs.forEach(input => input.value = "");
+    inputs[0].focus();
+
+    setTimeout(()=>{
+      document.getElementById("box").classList.remove("shake");
+    },400);
+  }
+}
+
+/* Tim bay random */
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (Math.random()*20 + 10) + "px";
+  document.body.appendChild(heart);
+  setTimeout(()=>{ heart.remove(); },6000);
+}
+
+let heartInterval = 800;
+
+function startHearts(){
+  setInterval(()=>{
+    for(let i = 0; i < 1 + wrongCount; i++){
+      createHeart();
+    }
+  }, heartInterval);
+}
+
+startHearts();
+
+/* Tự chuyển ô khi nhập */
+const inputs = document.querySelectorAll(".inputs input");
+inputs.forEach((input, index)=>{
+  input.addEventListener("input", ()=>{
+    if(input.value.length === 1 && index < inputs.length-1){
+      inputs[index+1].focus();
+    }
+  });
+});
+</script>
+
+</body>
+</html>
